@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página personal - Ingeniería Civil UAI">
+    <title>Mi Página Personal</title>
+    
+    <!-- ==================== ESTILOS CSS ==================== -->
+    <style>
+        /* ===== VARIABLES DE COLOR ===== */
+        :root {
+            --fondo: #0a0a0a;
+            --fondo-seccion: #111111;
+            --texto-principal: #ffffff;
+            --texto-secundario: #a0a0a0;
+            --acento: #3b82f6;
+            --acento-hover: #2563eb;
+            --borde: #222222;
+        }
+
+        /* ===== RESET BÁSICO ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto-principal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== SECCIÓN DEL ENCABEZADO ===== */
+        .header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .nombre {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .titulo {
+            font-size: 1rem;
+            color: var(--texto-secundario);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .frase {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--acento);
+            max-width: 400px;
+            line-height: 1.4;
+        }
+
+        /* ===== SECCIONES GENERALES ===== */
+        section {
+            padding: 60px 0;
+            border-top: 1px solid var(--borde);
+        }
+
+        .seccion-titulo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        /* ===== LO QUE HE HECHO ===== */
+        .logros-grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .logro-item {
+            background-color: var(--fondo-seccion);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--borde);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .logro-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--acento);
+        }
+
+        .logro-foto {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            background-color: var(--borde);
+            flex-shrink: 0;
+        }
+
+        .logro-info {
+            flex: 1;
+        }
+
+        .logro-nombre {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .logro-descripcion {
+            font-size: 0.95rem;
+            color: var(--texto-secundario);
+        }
+
+        /* ===== ARTE ===== */
+        .arte-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .arte-item {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            background-color: var(--fondo-seccion);
+        }
+
+        .arte-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .arte-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .arte-item.tercero {
+            grid-column: span 2;
+            aspect-ratio: 2/1;
+        }
+
+        /* ===== CONTACTO ===== */
+        .contacto-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .contacto-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 300px;
+            padding: 16px 24px;
+            background-color: var(--fondo-seccion);
+            color: var(--texto-principal);
+            text-decoration: none;
+            border-radius: 12px;
+            border: 1px solid var(--borde);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contacto-link:hover {
+            background-color: var(--acento);
+            border-color: var(--acento);
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--texto-secundario);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--borde);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .nombre {
+                font-size: 3.5rem;
+            }
+
+            .container {
+                max-width: 800px;
+            }
+
+            .arte-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .arte-item.tercero {
+                grid-column: span 1;
+                aspect-ratio: 1;
+            }
+
+            .contacto-container {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== ENCABEZADO ==================== -->
+    <header class="header">
+        <div class="container">
+            <!-- EDITA TU NOMBRE AQUÍ -->
+            <h1 class="nombre">[TU NOMBRE]</h1>
+            
+            <!-- TÍTULO ACADÉMICO -->
+            <p class="titulo">Ingeniería Civil — Universidad Adolfo Ibáñez (UAI)</p>
+            
+            <!-- FRASE PERSONAL - EDITA ESTO -->
+            <p class="frase">"hago cosas y las hago bien, dentro y fuera de la cancha"</p>
+        </div>
+    </header>
+
+    <!-- ==================== LO QUE HE HECHO ==================== -->
+    <section id="logros">
+        <div class="container">
+            <h2 class="seccion-titulo">Lo que he hecho</h2>
+            
+            <div class="logros-grid">
+                
+                <!-- BÁSBETBOL -->
+                <div class="logro-item">
+                    <!-- REEMPLAZA src CON LA RUTA DE TU FOTO -->
+                    <img src="placeholder-basketball.jpg" alt="Básquetbol" class="logro-foto">
+                    <div class="logro-info">
+                        <h3 class="logro-nombre">Básquetbol</h3>
+                        <p class="logro-descripcion">Primera división</p>
+                    </div>
+                </div>
+
+                <!-- TENIS DE MESA -->
+                <div class="logro-item">
+                    <!-- REEMPLAZA src CON LA RUTA DE TU FOTO -->
+                    <img src="placeholder-pingpong.jpg" alt="Tenis de mesa" class="logro-foto">
+                    <div class="logro-info">
+                        <h3 class="logro-nombre">Tenis de mesa</h3>
+                        <p class="logro-descripcion">Jugador federado</p>
+                    </div>
+                </div>
+
+                <!-- COUNTER-STRIKE -->
+                <div class="logro-item">
+                    <!-- REEMPLAZA src CON LA RUTA DE TU FOTO -->
+                    <img src="placeholder-csgo.jpg" alt="Counter-Strike" class="logro-foto">
+                    <div class="logro-info">
+                        <h3 class="logro-nombre">Counter-Strike</h3>
+                        <p class="logro-descripcion">Equipos pro</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ARTE ==================== -->
+    <section id="arte">
+        <div class="container">
+            <h2 class="seccion-titulo">Arte</h2>
+            
+            <div class="arte-grid">
+                
+                <!-- DIBUJO 1 - REEMPLAZA src -->
+                <div class="arte-item">
+                    <img src="placeholder-arte1.jpg" alt="Dibujo 1">
+                </div>
+
+                <!-- DIBUJO 2 - REEMPLAZA src -->
+                <div class="arte-item">
+                    <img src="placeholder-arte2.jpg" alt="Dibujo 2">
+                </div>
+
+                <!-- DIBUJO 3 (OPCIONAL) - REEMPLAZA src -->
+                <!-- Si no quieres tercer dibujo, borra este div completo -->
+                <div class="arte-item tercero">
+                    <img src="placeholder-arte3.jpg" alt="Dibujo 3">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section id="contacto">
+        <div class="container">
+            <h2 class="seccion-titulo">Contacto</h2>
+            
+            <div class="contacto-container">
+                
+                <!-- INSTAGRAM - REEMPLAZA EL USUARIO -->
+                <a href="https://instagram.com/tu_usuario" target="_blank" class="contacto-link">
+                    Instagram
+                </a>
+
+                <!-- EMAIL - REEMPLAZA CON TU EMAIL -->
+                <!-- Si no quieres mostrar email, borra este enlace -->
+                <a href="mailto:tu@email.com" class="contacto-link">
+                    Email
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 [TU NOMBRE]</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+<!-- 
+==================== INSTRUCCIONES PARA SUBIR A NEOCITIES ====================
+
+1. Ve a https://neocities.org y crea una cuenta gratuita.
+
+2. Una vez registrado, haz clic en "New Site" para crear tu sitio.
+
+3. Elige un nombre para tu sitio (ej: tu-nombre). Este será parte de tu URL.
+
+4. En el dashboard de Neocities, haz clic en "Upload" en el menú superior.
+
+5. Arrastra tu archivo "index.html" al área de carga o haz clic para seleccionarlo.
+
+6. ¡Listo! Tu sitio estará disponible en: https://tu-nombre.neocities.org
+
+7. Para agregar tus fotos:
+   - Renombra tus fotos como: basketball.jpg, pingpong.jpg, csgo.jpg, arte1.jpg, arte2.jpg, arte3.jpg
+   - Súbelas a Neocities usando el mismo botón "Upload"
+   - Edita el archivo index.html y reemplaza "placeholder-..." con los nombres reales de tus fotos
+
+TIP: Para editar el archivo después de subirlo, puedes usar el editor de código de Neocities
+     o volver a subir el archivo modificado.
+-->
